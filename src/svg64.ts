@@ -3,8 +3,6 @@ const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=
 const PREFIX = 'data:image/svg+xml;base64,';
 
 export const utf8Encode = (input: string): string => {
-	input = input.replace(/\r\n/g, '\n');
-
 	let output = '';
 
 	for (const character of input) {

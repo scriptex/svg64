@@ -1,6 +1,6 @@
 {
 	"name": "svg64",
-	"version": "2.1.0",
+	"version": "3.0.0",
 	"description": "Convert SVG to base64 anywhere",
 	"keywords": [
 		"SVG convert",
@@ -39,5 +39,8 @@
 	"dependencies": {},
 	"devDependencies": {
 		"microbundle": "0.15.1"
+	},
+	"resolutions": {
+		"rollup-plugin-typescript2": "0.37.0"
 	}
 }

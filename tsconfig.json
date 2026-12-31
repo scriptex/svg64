@@ -1,9 +1,7 @@
 {
 	"compilerOptions": {
 		"allowJs": false,
-		"allowSyntheticDefaultImports": true,
-		"alwaysStrict": true,
-		"rootDir": "./",
+		"rootDir": "./src",
 		"checkJs": false,
 		"declaration": true,
 		"emitDecoratorMetadata": true,
@@ -22,7 +20,6 @@
 		"noImplicitAny": true,
 		"noImplicitReturns": true,
 		"noImplicitThis": true,
-		"noStrictGenericChecks": false,
 		"outDir": "./dist",
 		"pretty": true,
 		"removeComments": false,
