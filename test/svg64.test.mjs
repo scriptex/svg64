@@ -44,7 +44,7 @@ test('utf8Encode handles supplementary and unpaired surrogate characters', () =>
 	const input = 'é 中 😀 \ud800\r\nnext';
 	const bytes = Buffer.from(utf8Encode(input), 'latin1');
 
-	assert.deepEqual(bytes, Buffer.from(input.replace(/\r\n/g, '\n'), 'utf8'));
+	assert.deepEqual(bytes, Buffer.from(input, 'utf8'));
 });
 
 test('encode matches standard Base64 vectors for every padding case', () => {
@@ -61,14 +61,14 @@ test('encode matches standard Base64 vectors for every padding case', () => {
 	}
 });
 
-test('encode Base64-encodes multibyte and normalized newline text', () => {
+test('encode Base64-encodes multibyte text and preserves CRLF newlines', () => {
 	const input = '<svg><text>😀</text></svg>';
 
 	assert.equal(encode(input), Buffer.from(input, 'utf8').toString('base64'));
 
 	const withNewlines = 'first\r\nsecond';
 
-	assert.equal(encode(withNewlines), Buffer.from('first\nsecond', 'utf8').toString('base64'));
+	assert.equal(encode(withNewlines), Buffer.from(withNewlines, 'utf8').toString('base64'));
 });
 
 test('svg64 and getBase64 add the data URL prefix for empty and non-empty strings', () => {
@@ -82,7 +82,7 @@ test('svg64 and getBase64 add the data URL prefix for empty and non-empty string
 
 	const input = '<svg><text>one\r\ntwo</text></svg>';
 
-	assert.equal(svg64(input), PREFIX + Buffer.from(input.replace(/\r\n/g, '\n'), 'utf8').toString('base64'));
+	assert.equal(svg64(input), PREFIX + Buffer.from(input, 'utf8').toString('base64'));
 });
 
 test('SVG elements are detected, serialized, and encoded', () => {
